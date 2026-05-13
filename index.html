@@ -1,924 +1,1016 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Barbar's Unisex Saloon — Indore</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Barber's Unisex Salon — Indore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
-  /* ========== EDITABLE VARIABLES ========== */
-  :root {
-    --brand-gold: #C9A84C;
-    --brand-dark: #1A1208;
-    --brand-cream: #FAF5EC;
-    --brand-light: #F3EAD8;
-    --brand-accent: #8B5E2A;
-    --brand-muted: #6B5B45;
-    --nav-height: 70px;
-    --section-pad: 80px;
-    --font-display: 'Playfair Display', serif;
-    --font-body: 'DM Sans', sans-serif;
-    --radius: 4px;
-    --radius-lg: 12px;
-  }
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --dark: #0D0A04;
+  --dark2: #151008;
+  --dark3: #1E1608;
+  --cream: #FAF6EE;
+  --muted: #8A7A60;
+  --white: #FFFFFF;
+  --ff-display: 'Cormorant Garamond', serif;
+  --ff-body: 'Outfit', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 
-  /* ========== RESET & BASE ========== */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-body);
-    background: var(--brand-cream);
-    color: var(--brand-dark);
-    overflow-x: hidden;
-  }
-  img { display: block; max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--ff-body); background: var(--dark); color: var(--white); overflow-x: hidden; cursor: none; }
 
-  /* ========== NAVBAR ========== */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    height: var(--nav-height);
-    background: rgba(26,18,8,0.97);
-    backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 5%;
-    border-bottom: 1px solid rgba(201,168,76,0.25);
-  }
-  .nav-logo {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--brand-gold);
-    letter-spacing: 0.5px;
-  }
-  .nav-logo span { font-style: italic; color: #fff; }
-  .nav-links {
-    display: flex; gap: 2rem; align-items: center;
-  }
-  .nav-links a {
-    color: #ddd;
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--brand-gold); }
-  .nav-cta {
-    background: var(--brand-gold) !important;
-    color: var(--brand-dark) !important;
-    padding: 8px 20px !important;
-    border-radius: var(--radius) !important;
-    font-weight: 500 !important;
-    transition: background 0.2s !important;
-  }
-  .nav-cta:hover { background: #b8943e !important; }
-  .hamburger {
-    display: none;
-    flex-direction: column; gap: 5px; cursor: pointer;
-    background: none; border: none; padding: 4px;
-  }
-  .hamburger span {
-    display: block; width: 24px; height: 2px;
-    background: var(--brand-gold);
-    border-radius: 2px; transition: all 0.3s;
-  }
+/* Custom cursor */
+.cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s; mix-blend-mode: difference; }
+.cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(201,168,76,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform 0.15s, width 0.3s, height 0.3s; }
+body:hover .cursor { opacity: 1; }
+@media (max-width: 768px) { .cursor, .cursor-ring { display: none; } body { cursor: auto; } }
 
-  /* ========== HERO ========== */
-  #hero {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1A1208 0%, #2D1F0A 60%, #1A1208 100%);
-    display: flex; align-items: center;
-    padding: calc(var(--nav-height) + 40px) 5% 60px;
-    position: relative; overflow: hidden;
-  }
-  #hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: repeating-linear-gradient(
-      45deg,
-      transparent, transparent 40px,
-      rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px
-    );
-  }
-  .hero-inner {
-    position: relative; z-index: 1;
-    max-width: 700px;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(201,168,76,0.15);
-    border: 1px solid rgba(201,168,76,0.35);
-    color: var(--brand-gold);
-    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
-    padding: 6px 16px; border-radius: 20px;
-    margin-bottom: 28px;
-  }
-  .hero-badge::before { content: '✦'; font-size: 10px; }
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    line-height: 1.05;
-    color: #fff;
-    margin-bottom: 10px;
-  }
-  .hero-title em { color: var(--brand-gold); font-style: italic; }
-  .hero-subtitle-line {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 3vw, 2rem);
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 28px;
-    font-style: italic;
-  }
-  .hero-desc {
-    color: rgba(255,255,255,0.65);
-    font-size: 1rem; line-height: 1.7;
-    max-width: 480px; margin-bottom: 40px;
-  }
-  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--brand-gold);
-    color: var(--brand-dark);
-    padding: 14px 32px;
-    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.5px;
-    border-radius: var(--radius);
-    transition: background 0.2s, transform 0.15s;
-    border: none; cursor: pointer;
-  }
-  .btn-primary:hover { background: #b8943e; transform: translateY(-1px); }
-  .btn-outline {
-    background: transparent;
-    color: #fff;
-    padding: 14px 32px;
-    font-size: 0.9rem; font-weight: 400;
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: var(--radius);
-    transition: border-color 0.2s, color 0.2s;
-    cursor: pointer;
-  }
-  .btn-outline:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
-  .hero-stats {
-    display: flex; gap: 40px; margin-top: 60px;
-    flex-wrap: wrap;
-  }
-  .hero-stat { }
-  .hero-stat strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 2.2rem; color: var(--brand-gold);
-  }
-  .hero-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; }
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
 
-  /* Decorative circle */
-  .hero-circle {
-    position: absolute; right: -100px; top: 50%;
-    transform: translateY(-50%);
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.12);
-    pointer-events: none;
-  }
-  .hero-circle::after {
-    content: '';
-    position: absolute; inset: 60px;
-    border-radius: 50%;
-    border: 1px solid rgba(201,168,76,0.08);
-  }
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 5%;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(13,10,4,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo { display: flex; flex-direction: column; line-height: 1; }
+.nav-logo-main { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 600; color: var(--gold); letter-spacing: 1px; }
+.nav-logo-sub { font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 400; transition: color 0.3s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-book { background: transparent !important; border: 1px solid var(--gold) !important; color: var(--gold) !important; padding: 10px 24px !important; border-radius: 0 !important; letter-spacing: 2px !important; transition: var(--transition) !important; }
+.nav-book:hover { background: var(--gold) !important; color: var(--dark) !important; }
+.nav-book::after { display: none !important; }
+.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 6px; padding: 4px; }
+.hamburger span { display: block; width: 26px; height: 1px; background: var(--gold); transition: var(--transition); }
 
-  /* ========== SECTION BASICS ========== */
-  section { padding: var(--section-pad) 5%; }
-  .section-tag {
-    display: inline-block;
-    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--brand-gold);
-    margin-bottom: 12px;
-  }
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--brand-dark);
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-  .section-title em { font-style: italic; color: var(--brand-accent); }
-  .section-desc {
-    color: var(--brand-muted);
-    font-size: 1rem; line-height: 1.7;
-    max-width: 520px;
-  }
-  .section-header { margin-bottom: 52px; }
-  .divider {
-    width: 60px; height: 2px;
-    background: var(--brand-gold);
-    margin: 20px 0;
-  }
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  padding: 120px 5% 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    var(--dark);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-line {
+  position: absolute; top: 0; left: 50%; width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2), transparent);
+  animation: lineFloat 4s ease-in-out infinite;
+}
+@keyframes lineFloat { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+.hero-content { position: relative; z-index: 2; max-width: 750px; }
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-eyebrow span { font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.hero-h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+  opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-h1 em { font-style: italic; color: var(--gold); display: block; }
+.hero-h1 strong { font-weight: 600; display: block; }
+.hero-tagline {
+  font-family: var(--ff-display);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+  margin-bottom: 40px;
+  opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-desc {
+  font-size: 0.95rem; line-height: 1.8;
+  color: rgba(255,255,255,0.5);
+  max-width: 460px; margin-bottom: 48px;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+}
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s 1s forwards;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--dark);
+  padding: 16px 36px; font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  border: none; cursor: pointer; transition: var(--transition);
+  font-family: var(--ff-body);
+  text-decoration: none;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: rgba(255,255,255,0.7);
+  padding: 16px 36px; font-size: 0.8rem;
+  font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+  transition: var(--transition); font-family: var(--ff-body);
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.hero-stats {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 48px;
+  opacity: 0; animation: fadeLeft 0.8s 1.2s forwards;
+}
+.hero-stat { text-align: right; }
+.hero-stat-num {
+  font-family: var(--ff-display);
+  font-size: 3rem; font-weight: 300;
+  color: var(--gold); line-height: 1;
+  display: block;
+}
+.hero-stat-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.hero-stat-div { width: 40px; height: 1px; background: rgba(201,168,76,0.3); margin-left: auto; margin-top: 8px; }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp 0.8s 1.4s forwards;
+}
+.hero-scroll span { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+.scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollAnim 2s ease-in-out infinite; }
+@keyframes scrollAnim { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
 
-  /* ========== ABOUT STRIP ========== */
-  #about {
-    background: var(--brand-dark);
-    padding: 50px 5%;
-  }
-  .about-inner {
-    display: flex; gap: 60px; align-items: center;
-    flex-wrap: wrap;
-  }
-  .about-text { flex: 1; min-width: 260px; }
-  .about-text .section-title { color: #fff; }
-  .about-text .section-desc { color: rgba(255,255,255,0.6); }
-  .about-text .divider { background: var(--brand-gold); }
-  .about-info { flex: 1; min-width: 260px; }
-  .about-info-card {
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: var(--radius-lg);
-    padding: 28px 32px;
-  }
-  .about-info-card p {
-    color: rgba(255,255,255,0.75);
-    font-size: 0.95rem;
-    line-height: 1.8;
-    margin-bottom: 6px;
-  }
-  .about-info-card p strong { color: var(--brand-gold); }
-  .about-info-card a { color: var(--brand-gold); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+@keyframes fadeLeft { from{opacity:0;transform:translate(30px,-50%)} to{opacity:1;transform:translate(0,-50%)} }
 
-  /* ========== SERVICES ========== */
-  #services { background: var(--brand-cream); }
-  .services-tabs {
-    display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap;
-  }
-  .tab-btn {
-    padding: 10px 28px;
-    border: 1px solid var(--brand-gold);
-    background: transparent;
-    color: var(--brand-muted);
-    font-family: var(--font-body);
-    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
-    border-radius: 30px; cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab-btn.active, .tab-btn:hover {
-    background: var(--brand-gold);
-    color: var(--brand-dark);
-    border-color: var(--brand-gold);
-  }
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-  }
-  .service-card {
-    background: #fff;
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: var(--radius-lg);
-    padding: 28px 24px;
-    transition: box-shadow 0.2s, transform 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .service-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--brand-gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-card:hover { box-shadow: 0 12px 32px rgba(201,168,76,0.15); transform: translateY(-3px); }
-  .service-icon {
-    font-size: 1.8rem; margin-bottom: 16px;
-  }
-  .service-name {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    color: var(--brand-dark);
-    margin-bottom: 8px;
-  }
-  .service-desc {
-    font-size: 0.85rem; color: var(--brand-muted);
-    line-height: 1.6; margin-bottom: 16px;
-  }
-  .service-price {
-    font-size: 1rem; font-weight: 500;
-    color: var(--brand-gold);
-  }
-  .service-price span {
-    font-size: 0.78rem; color: #aaa; font-weight: 400;
-    margin-left: 4px;
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+/* ===== MARQUEE ===== */
+.marquee-section {
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  overflow: hidden; padding: 18px 0;
+  background: var(--dark2);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 40px; white-space: nowrap;
+  font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); font-weight: 400;
+}
+.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
 
-  /* ========== PRICING TABLE ========== */
-  #pricing { background: var(--brand-light); }
-  .pricing-table {
-    width: 100%; border-collapse: collapse;
-    background: #fff;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-  }
-  .pricing-table thead tr { background: var(--brand-dark); }
-  .pricing-table thead th {
-    padding: 16px 20px;
-    color: var(--brand-gold);
-    font-family: var(--font-display);
-    font-size: 1rem; text-align: left;
-    font-weight: 400;
-  }
-  .pricing-table thead th:last-child { text-align: right; }
-  .pricing-table tbody tr {
-    border-bottom: 1px solid rgba(201,168,76,0.1);
-    transition: background 0.15s;
-  }
-  .pricing-table tbody tr:hover { background: #FFFBF2; }
-  .pricing-table tbody tr:last-child { border-bottom: none; }
-  .pricing-table td {
-    padding: 14px 20px;
-    font-size: 0.9rem;
-    color: var(--brand-dark);
-  }
-  .pricing-table td:last-child {
-    text-align: right;
-    font-weight: 500;
-    color: var(--brand-accent);
-  }
-  .price-tag {
-    background: rgba(201,168,76,0.12);
-    color: var(--brand-accent);
-    font-size: 0.78rem; font-weight: 500;
-    padding: 2px 10px; border-radius: 20px;
-    display: inline-block;
-  }
-  .gender-badge {
-    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.5px;
-    padding: 2px 8px; border-radius: 20px;
-    margin-left: 8px; vertical-align: middle;
-  }
-  .male { background: #EBF3FF; color: #2563EB; }
-  .female { background: #FFF0F6; color: #C2186B; }
-  .both { background: #F0FFF4; color: #15803D; }
-  .pricing-note {
-    margin-top: 20px;
-    font-size: 0.85rem; color: var(--brand-muted);
-    font-style: italic; text-align: center;
-  }
+/* ===== ABOUT ===== */
+#about { padding: 120px 5%; background: var(--dark); position: relative; overflow: hidden; }
+#about::before { content: ''; position: absolute; right: -200px; top: -200px; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.06); }
+#about::after { content: ''; position: absolute; right: -100px; top: -100px; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.04); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; position: relative; z-index: 1; }
+.section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.section-eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
+.section-eyebrow span { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.section-h2 { font-family: var(--ff-display); font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.1; margin-bottom: 24px; }
+.section-h2 em { font-style: italic; color: var(--gold); }
+.section-p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.85; margin-bottom: 20px; }
+.about-card {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 40px;
+  position: relative;
+}
+.about-card::before { content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 1px; background: var(--gold); }
+.about-card::after { content: ''; position: absolute; top: 0; left: 0; width: 1px; height: 40px; background: var(--gold); }
+.about-detail { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.08); }
+.about-detail:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.about-detail-icon { font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+.about-detail-text strong { display: block; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 500; }
+.about-detail-text span { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.6; }
+.about-detail-text a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s; }
+.about-detail-text a:hover { color: var(--gold); }
 
-  /* ========== GALLERY PLACEHOLDER ========== */
-  #gallery { background: var(--brand-dark); }
-  #gallery .section-title { color: #fff; }
-  #gallery .section-tag, #gallery .section-desc { color: rgba(255,255,255,0.5); }
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .gallery-item {
-    aspect-ratio: 1;
-    border-radius: var(--radius-lg);
-    background: rgba(201,168,76,0.08);
-    border: 1px dashed rgba(201,168,76,0.25);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: 10px;
-    color: rgba(255,255,255,0.25);
-    font-size: 0.8rem; letter-spacing: 0.5px;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .gallery-item:hover { background: rgba(201,168,76,0.14); }
-  .gallery-item svg { width: 32px; height: 32px; opacity: 0.4; }
-  .gallery-upload-note {
-    text-align: center; margin-top: 24px;
-    color: rgba(255,255,255,0.35);
-    font-size: 0.82rem;
-  }
+/* ===== SERVICES ===== */
+#services { padding: 120px 5%; background: var(--dark2); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
+.services-tabs { display: flex; gap: 0; }
+.stab {
+  padding: 12px 28px; background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--muted); font-family: var(--ff-body);
+  font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: var(--transition);
+  margin-left: -1px;
+}
+.stab:first-child { margin-left: 0; }
+.stab.active, .stab:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); z-index: 1; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: rgba(201,168,76,0.1); }
+.spanel { display: none; }
+.spanel.active { display: block; }
+.service-card {
+  background: var(--dark2);
+  padding: 36px 28px;
+  position: relative; overflow: hidden;
+  transition: var(--transition);
+}
+.service-card::before { content: ''; position: absolute; inset: 0; background: var(--gold-dim); opacity: 0; transition: opacity 0.3s; }
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { transform: translateY(-4px); }
+.s-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+.s-name { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 400; margin-bottom: 10px; color: var(--white); }
+.s-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 20px; }
+.s-price { font-size: 1.1rem; color: var(--gold); font-family: var(--ff-display); font-weight: 600; }
+.s-price small { font-family: var(--ff-body); font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.s-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; border: 1px solid rgba(201,168,76,0.3); color: var(--muted); margin-bottom: 12px; }
 
-  /* ========== BOOKING ========== */
-  #booking { background: var(--brand-cream); }
-  .booking-wrapper {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 60px; align-items: start;
-    max-width: 1000px;
-  }
-  .booking-info p { color: var(--brand-muted); line-height: 1.7; margin-bottom: 24px; }
-  .booking-feature {
-    display: flex; gap: 14px; align-items: flex-start;
-    margin-bottom: 20px;
-  }
-  .booking-feature-icon {
-    width: 40px; height: 40px; flex-shrink: 0;
-    background: rgba(201,168,76,0.12);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-  }
-  .booking-feature-text strong { display: block; font-weight: 500; margin-bottom: 2px; }
-  .booking-feature-text span { font-size: 0.85rem; color: var(--brand-muted); }
-  .booking-form {
-    background: #fff;
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: var(--radius-lg);
-    padding: 36px;
-  }
-  .form-group { margin-bottom: 20px; }
-  .form-group label {
-    display: block;
-    font-size: 0.8rem; font-weight: 500;
-    letter-spacing: 0.5px; text-transform: uppercase;
-    color: var(--brand-muted);
-    margin-bottom: 8px;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1px solid rgba(0,0,0,0.12);
-    border-radius: var(--radius);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    color: var(--brand-dark);
-    background: #fff;
-    transition: border-color 0.2s;
-    outline: none;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: var(--brand-gold);
-  }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-submit {
-    width: 100%;
-    padding: 15px;
-    background: var(--brand-dark);
-    color: var(--brand-gold);
-    font-family: var(--font-body);
-    font-size: 0.9rem; font-weight: 500; letter-spacing: 1px;
-    text-transform: uppercase;
-    border: none; border-radius: var(--radius);
-    cursor: pointer; transition: background 0.2s;
-    margin-top: 8px;
-  }
-  .form-submit:hover { background: var(--brand-accent); }
+/* ===== PRICING ===== */
+#pricing { padding: 120px 5%; background: var(--dark); }
+.pricing-header { margin-bottom: 60px; }
+.pricing-cats { display: flex; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+.pcat {
+  padding: 8px 20px; background: transparent;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--muted); font-family: var(--ff-body);
+  font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+  cursor: pointer; transition: var(--transition); border-radius: 0;
+}
+.pcat.active, .pcat:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.ptable-wrap { overflow-x: auto; }
+.ptable {
+  width: 100%; border-collapse: collapse; min-width: 400px;
+}
+.ptable thead tr { border-bottom: 1px solid rgba(201,168,76,0.3); }
+.ptable thead th { padding: 14px 20px; text-align: left; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.ptable thead th:last-child { text-align: right; }
+.ptable tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); transition: background 0.2s; }
+.ptable tbody tr:hover { background: rgba(201,168,76,0.05); }
+.ptable td { padding: 14px 20px; font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+.ptable td:last-child { text-align: right; color: var(--gold); font-family: var(--ff-display); font-size: 1.05rem; font-weight: 600; }
+.ppanel { display: none; }
+.ppanel.active { display: block; }
+.pricing-note { margin-top: 20px; font-size: 0.8rem; color: var(--muted); font-style: italic; }
+.star-note { color: var(--gold); }
 
-  /* ========== TESTIMONIALS ========== */
-  #testimonials { background: var(--brand-light); }
-  .testimonials-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .testimonial-card {
-    background: #fff;
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-  }
-  .testimonial-stars { color: var(--brand-gold); font-size: 0.9rem; margin-bottom: 14px; }
-  .testimonial-text {
-    font-size: 0.95rem; color: var(--brand-muted);
-    line-height: 1.75; margin-bottom: 20px;
-    font-style: italic;
-  }
-  .testimonial-author { display: flex; align-items: center; gap: 12px; }
-  .testimonial-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--brand-gold);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--font-display);
-    font-size: 1rem; color: var(--brand-dark); font-weight: 700;
-  }
-  .testimonial-name { font-weight: 500; font-size: 0.9rem; }
-  .testimonial-role { font-size: 0.78rem; color: var(--brand-muted); }
+/* ===== BOOKING ===== */
+#booking { padding: 120px 5%; background: var(--dark2); position: relative; overflow: hidden; }
+#booking::before { content: ''; position: absolute; left: -200px; bottom: -200px; width: 500px; height: 500px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.05); }
+.booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; position: relative; z-index: 1; }
+.booking-features { margin-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+.bfeature { display: flex; gap: 20px; align-items: flex-start; }
+.bfeature-num { font-family: var(--ff-display); font-size: 2.5rem; font-weight: 300; color: rgba(201,168,76,0.25); line-height: 1; flex-shrink: 0; width: 48px; }
+.bfeature-text strong { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; color: var(--white); }
+.bfeature-text span { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.6; }
+.booking-form-wrap {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 48px;
+  position: relative;
+}
+.booking-form-wrap::before { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 1px; background: var(--gold); }
+.booking-form-wrap::after { content: ''; position: absolute; top: 0; right: 0; width: 1px; height: 60px; background: var(--gold); }
+.form-title { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 400; margin-bottom: 32px; color: var(--white); }
+.fgroup { margin-bottom: 20px; }
+.fgroup label { display: block; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.fgroup input, .fgroup select, .fgroup textarea {
+  width: 100%; padding: 14px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--white); font-family: var(--ff-body);
+  font-size: 0.9rem; outline: none;
+  transition: border-color 0.3s;
+  border-radius: 0;
+  appearance: none;
+}
+.fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+.fgroup select option { background: var(--dark3); color: var(--white); }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fsubmit {
+  width: 100%; padding: 18px;
+  background: var(--gold); color: var(--dark);
+  font-family: var(--ff-body); font-size: 0.8rem;
+  font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  border: none; cursor: pointer; transition: var(--transition);
+  margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.fsubmit:hover { background: var(--gold-light); transform: translateY(-2px); }
+.fsubmit svg { width: 18px; height: 18px; }
 
-  /* ========== CONTACT / FOOTER ========== */
-  #contact { background: var(--brand-dark); padding-bottom: 0; }
-  .contact-inner {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 60px; padding-bottom: 60px;
-    flex-wrap: wrap;
-  }
-  .contact-left .section-title { color: #fff; }
-  .contact-left .section-desc { color: rgba(255,255,255,0.55); }
-  .contact-detail {
-    display: flex; gap: 14px; align-items: flex-start;
-    margin-top: 28px;
-  }
-  .contact-detail-icon {
-    width: 44px; height: 44px; flex-shrink: 0;
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-  }
-  .contact-detail strong { display: block; color: var(--brand-gold); font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; }
-  .contact-detail span { color: rgba(255,255,255,0.65); font-size: 0.9rem; }
-  .map-placeholder {
-    width: 100%; aspect-ratio: 16/9;
-    background: rgba(201,168,76,0.07);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: var(--radius-lg);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    color: rgba(255,255,255,0.3);
-    font-size: 0.85rem; gap: 8px;
-    margin-top: 20px;
-  }
-  .map-placeholder a {
-    color: var(--brand-gold);
-    font-size: 0.8rem;
-    text-decoration: underline;
-    margin-top: 6px;
-  }
-  footer {
-    border-top: 1px solid rgba(201,168,76,0.1);
-    padding: 24px 5%;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 12px;
-  }
-  footer p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
-  .footer-logo {
-    font-family: var(--font-display);
-    font-size: 1.1rem; color: var(--brand-gold);
-  }
+/* ===== TESTIMONIALS ===== */
+#testimonials { padding: 120px 5%; background: var(--dark); }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.tcard {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 40px 32px;
+  position: relative; transition: var(--transition);
+}
+.tcard:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+.tquote { font-family: var(--ff-display); font-size: 4rem; line-height: 1; color: var(--gold); opacity: 0.3; margin-bottom: 8px; }
+.ttext { font-size: 0.92rem; line-height: 1.85; color: rgba(255,255,255,0.6); font-style: italic; margin-bottom: 28px; font-family: var(--ff-display); }
+.tstars { color: var(--gold); font-size: 0.85rem; margin-bottom: 20px; letter-spacing: 2px; }
+.tauthor { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid rgba(201,168,76,0.1); }
+.tavatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--ff-display); font-size: 1.1rem; color: var(--gold); font-weight: 600; flex-shrink: 0; }
+.tname { font-weight: 500; font-size: 0.9rem; color: var(--white); }
+.trole { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-  /* ========== MOBILE ========== */
-  @media (max-width: 768px) {
-    :root { --section-pad: 60px; }
-    .nav-links { display: none; flex-direction: column; position: fixed; top: var(--nav-height); left: 0; right: 0; background: var(--brand-dark); padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(201,168,76,0.15); }
-    .nav-links.open { display: flex; }
-    .nav-links a { font-size: 1rem; }
-    .hamburger { display: flex; }
-    .hero-title { font-size: 2.8rem; }
-    .hero-stats { gap: 24px; }
-    .booking-wrapper { grid-template-columns: 1fr; }
-    .contact-inner { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .hero-circle { display: none; }
-  }
+/* ===== MAP / CONTACT ===== */
+#contact { padding: 120px 5% 0; background: var(--dark2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; padding-bottom: 80px; }
+.contact-details { margin-top: 36px; display: flex; flex-direction: column; gap: 0; }
+.cdetail { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(201,168,76,0.08); }
+.cdetail:first-child { padding-top: 0; }
+.cdetail-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.cdetail strong { display: block; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 500; }
+.cdetail span, .cdetail a { color: rgba(255,255,255,0.55); font-size: 0.9rem; text-decoration: none; transition: color 0.3s; }
+.cdetail a:hover { color: var(--gold); }
+.map-container {
+  width: 100%; height: 380px;
+  border: 1px solid rgba(201,168,76,0.15);
+  overflow: hidden; position: relative;
+}
+.map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(80%) invert(90%) hue-rotate(180deg); }
 
-  /* ========== SCROLL ANIMATION ========== */
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
-  .reveal.visible { opacity: 1; transform: none; }
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 32px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo { font-family: var(--ff-display); font-size: 1.2rem; color: var(--gold); }
+footer p { font-size: 0.78rem; color: var(--muted); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 0.75rem; color: var(--muted); letter-spacing: 1px; text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
 
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float {
+  position: fixed; bottom: 32px; right: 32px; z-index: 200;
+  width: 58px; height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+  animation: waPulse 3s ease-in-out infinite;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 24px rgba(37,211,102,0.4)} 50%{box-shadow:0 4px 40px rgba(37,211,102,0.7)} }
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s, transform 0.7s; }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s, transform 0.7s; }
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .about-grid, .booking-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-stats { position: static; transform: none; flex-direction: row; flex-wrap: wrap; margin-top: 48px; animation: fadeUp 0.8s 1.2s forwards; }
+  .hero-stat { text-align: left; }
+  .hero-stat-div { margin-left: 0; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; position: fixed; top: 72px; left: 0; right: 0; background: rgba(13,10,4,0.98); padding: 32px 5%; flex-direction: column; gap: 24px; border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 0.9rem; }
+  .hamburger { display: flex; }
+  .hero-h1 { font-size: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .frow { grid-template-columns: 1fr; }
+  .booking-form-wrap { padding: 32px 24px; }
+  .wa-float { bottom: 20px; right: 20px; }
+  .services-header { flex-direction: column; align-items: flex-start; }
+}
 </style>
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
-<nav>
-  <div class="nav-logo">Barbar's <span>Unisex Saloon</span></div>
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/918458830375?text=Hello%20Barber's%20Unisex%20Salon!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="nav-logo-main">Barber's</span>
+    <span class="nav-logo-sub">Unisex Salon · Indore</span>
+  </div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#gallery">Gallery</a></li>
     <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- ===== HERO ===== -->
+<!-- HERO -->
 <section id="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">Unisex Saloon · Indore</div>
-    <h1 class="hero-title">Look Good,<br><em>Feel Great.</em></h1>
-    <p class="hero-subtitle-line">Premium care at honest prices.</p>
-    <p class="hero-desc">
-      At Barbar's, we craft more than just haircuts — we craft confidence. From classic cuts to hydra facials, we bring premium grooming to Ajani Plaza, Indore.
-    </p>
-    <div class="hero-btns">
-      <a href="#booking" class="btn-primary">Book an Appointment</a>
-      <a href="#services" class="btn-outline">Explore Services</a>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Premium Unisex Salon · Ajani Plaza, Indore</span>
+    </div>
+    <h1 class="hero-h1">
+      <span>Look</span>
+      <em>Extraordinary.</em>
+      <strong>Feel Confident.</strong>
+    </h1>
+    <p class="hero-tagline">Where style meets affordable luxury.</p>
+    <p class="hero-desc">Barber's Unisex Salon brings you premium grooming for men and women — from precision haircuts and beard styling to hydra facials and bridal make-up, all under one roof.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-gold">
+        Book Appointment
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
     </div>
     <div class="hero-stats">
-      <div class="hero-stat"><strong>2000+</strong><span>Happy Clients</span></div>
-      <div class="hero-stat"><strong>15+</strong><span>Services Offered</span></div>
-      <div class="hero-stat"><strong>5★</strong><span>Avg Rating</span></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="2000">0</span>
+        <span class="hero-stat-label">Happy Clients</span>
+        <div class="hero-stat-div"></div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="30">0</span>
+        <span class="hero-stat-label">Services</span>
+        <div class="hero-stat-div"></div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">5★</span>
+        <span class="hero-stat-label">Rated</span>
+        <div class="hero-stat-div"></div>
+      </div>
     </div>
   </div>
-  <div class="hero-circle"></div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><div class="marquee-dot"></div>Haircut & Styling</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Beard Grooming</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Hair Colour</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Hydra Facial</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bridal Make-up</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Keratin Treatment</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Manicure & Pedicure</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Waxing & Threading</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Head Spa</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Body Massage</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Haircut & Styling</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Beard Grooming</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Hair Colour</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Hydra Facial</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bridal Make-up</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Keratin Treatment</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Manicure & Pedicure</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Waxing & Threading</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Head Spa</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Body Massage</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
 <section id="about">
-  <div class="about-inner">
-    <div class="about-text reveal">
-      <span class="section-tag">Who We Are</span>
-      <h2 class="section-title">Your Neighborhood<br><em>Luxury Saloon</em></h2>
-      <div class="divider"></div>
-      <p class="section-desc">Barbar's Unisex Saloon is Indore's go-to destination for men's and women's grooming — offering high-quality services at affordable prices, right in the heart of the city.</p>
+  <div class="about-grid">
+    <div class="reveal-left">
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Who We Are</span></div>
+      <h2 class="section-h2">Indore's Favourite<br><em>Unisex Salon</em></h2>
+      <p class="section-p">At Barber's Unisex Salon, we believe everyone deserves to look and feel their best — without spending a fortune. Located in the heart of Indore at Ajani Plaza, we offer a complete grooming experience for men and women.</p>
+      <p class="section-p">Under the expert guidance of <strong style="color:var(--gold)">Rohit Sen</strong>, our skilled team uses premium products and the latest techniques to deliver results you'll love, every time.</p>
     </div>
-    <div class="about-info reveal">
-      <div class="about-info-card">
-        <p>📍 <strong>Location:</strong> Ajani Plaza, Ground Floor, Indore, Madhya Pradesh</p>
-        <p>📞 <strong>Phone:</strong> <a href="tel:+917000000000">+91 70000 00000</a></p>
-        <p>🕙 <strong>Hours:</strong> Mon–Sat: 9:00 AM – 9:00 PM</p>
-        <p>🕙 <strong>Sunday:</strong> 10:00 AM – 7:00 PM</p>
-        <p>✂️ <strong>Speciality:</strong> Unisex — Men & Women</p>
-        <p>💳 <strong>Payment:</strong> Cash, UPI, Card Accepted</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SERVICES ===== -->
-<section id="services">
-  <div class="section-header reveal">
-    <span class="section-tag">What We Offer</span>
-    <h2 class="section-title">Our <em>Services</em></h2>
-    <div class="divider"></div>
-    <p class="section-desc">A complete grooming experience for everyone. Choose your category below.</p>
-  </div>
-
-  <div class="services-tabs reveal">
-    <button class="tab-btn active" onclick="switchTab('male', this)">👨 Men's Services</button>
-    <button class="tab-btn" onclick="switchTab('female', this)">👩 Women's Services</button>
-    <button class="tab-btn" onclick="switchTab('common', this)">✨ For Both</button>
-  </div>
-
-  <!-- MEN'S -->
-  <div class="tab-panel active" id="tab-male">
-    <div class="services-grid">
-      <div class="service-card reveal"><div class="service-icon">✂️</div><div class="service-name">Men's Haircut</div><div class="service-desc">Classic & modern cuts tailored to your style — fade, undercut, scissor cut & more.</div><div class="service-price">₹150 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🪒</div><div class="service-name">Beard Styling</div><div class="service-desc">Shape, trim, and perfect your beard with hot towel treatment and precision tools.</div><div class="service-price">₹100 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">💆</div><div class="service-name">Head Spa (Men)</div><div class="service-desc">Deep scalp massage with nourishing oils for stress relief and hair health.</div><div class="service-price">₹300 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🧴</div><div class="service-name">Men's Facial</div><div class="service-desc">Cleanse, exfoliate & moisturise for fresh, clean skin every day.</div><div class="service-price">₹250 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">💧</div><div class="service-name">Deep Conditioning</div><div class="service-desc">Intensive moisture treatment to repair dry, frizzy and damaged hair.</div><div class="service-price">₹350 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">✨</div><div class="service-name">Hydra Facial (Men)</div><div class="service-desc">6-step hydradermabrasion to cleanse, exfoliate and hydrate for glowing skin.</div><div class="service-price">₹799 onwards <span>/ session</span></div></div>
-    </div>
-  </div>
-
-  <!-- WOMEN'S -->
-  <div class="tab-panel" id="tab-female">
-    <div class="services-grid">
-      <div class="service-card reveal"><div class="service-icon">✂️</div><div class="service-name">Women's Haircut</div><div class="service-desc">Bob, layers, U-cut, V-cut, fringe & more — tailored to your face shape.</div><div class="service-price">₹200 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🎨</div><div class="service-name">Hair Colour</div><div class="service-desc">Global colour, highlights, balayage, ombre & toning using premium brands.</div><div class="service-price">₹500 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🧖</div><div class="service-name">Women's Facial</div><div class="service-desc">Brightening, anti-ageing, clean-up & more with skin-type specific products.</div><div class="service-price">₹300 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">💧</div><div class="service-name">Deep Conditioning</div><div class="service-desc">Salon-grade treatment for silky, healthy and frizz-free hair.</div><div class="service-price">₹400 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">✨</div><div class="service-name">Hydra Facial (Women)</div><div class="service-desc">Complete skin rejuvenation — pore cleansing, hydration & glow in one session.</div><div class="service-price">₹899 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🌿</div><div class="service-name">Head Spa (Women)</div><div class="service-desc">Relaxing scalp massage + conditioning mask for healthy hair growth.</div><div class="service-price">₹350 onwards <span>/ session</span></div></div>
-    </div>
-  </div>
-
-  <!-- COMMON -->
-  <div class="tab-panel" id="tab-common">
-    <div class="services-grid">
-      <div class="service-card reveal"><div class="service-icon">💅</div><div class="service-name">Manicure & Pedicure</div><div class="service-desc">Basic to luxury hand and foot care with scrub, mask & polish.</div><div class="service-price">₹200 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🧏</div><div class="service-name">Threading & Waxing</div><div class="service-desc">Eyebrow, face, and body hair removal with minimal discomfort.</div><div class="service-price">₹50 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">💆</div><div class="service-name">Full Body Massage</div><div class="service-desc">Swedish, deep tissue, and relaxation massages for complete stress relief.</div><div class="service-price">₹799 onwards <span>/ session</span></div></div>
-      <div class="service-card reveal"><div class="service-icon">🌸</div><div class="service-name">D-Tan Treatment</div><div class="service-desc">Remove tan and restore natural skin tone with a brightening treatment.</div><div class="service-price">₹299 onwards <span>/ session</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PRICING ===== -->
-<section id="pricing">
-  <div class="section-header reveal">
-    <span class="section-tag">Transparent Pricing</span>
-    <h2 class="section-title">Affordable <em>Price List</em></h2>
-    <div class="divider"></div>
-    <p class="section-desc">Premium quality at honest prices — no hidden charges.</p>
-  </div>
-  <div class="reveal" style="overflow-x:auto;">
-    <table class="pricing-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>For</th>
-          <th style="text-align:right">Starting Price</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Haircut</td><td><span class="gender-badge male">Men</span></td><td>₹150</td></tr>
-        <tr><td>Haircut</td><td><span class="gender-badge female">Women</span></td><td>₹200</td></tr>
-        <tr><td>Beard Styling / Shave</td><td><span class="gender-badge male">Men</span></td><td>₹100</td></tr>
-        <tr><td>Hair Colour (Global)</td><td><span class="gender-badge female">Women</span></td><td>₹500</td></tr>
-        <tr><td>Hair Colour (Highlights)</td><td><span class="gender-badge female">Women</span></td><td>₹800</td></tr>
-        <tr><td>Facial (Basic)</td><td><span class="gender-badge both">Both</span></td><td>₹250</td></tr>
-        <tr><td>Hydra Facial</td><td><span class="gender-badge male">Men</span></td><td>₹799</td></tr>
-        <tr><td>Hydra Facial</td><td><span class="gender-badge female">Women</span></td><td>₹899</td></tr>
-        <tr><td>Deep Conditioning</td><td><span class="gender-badge both">Both</span></td><td>₹350</td></tr>
-        <tr><td>Head Spa</td><td><span class="gender-badge both">Both</span></td><td>₹300</td></tr>
-        <tr><td>Manicure</td><td><span class="gender-badge both">Both</span></td><td>₹200</td></tr>
-        <tr><td>Pedicure</td><td><span class="gender-badge both">Both</span></td><td>₹250</td></tr>
-        <tr><td>Threading (Eyebrow)</td><td><span class="gender-badge both">Both</span></td><td>₹50</td></tr>
-        <tr><td>D-Tan Treatment</td><td><span class="gender-badge both">Both</span></td><td>₹299</td></tr>
-        <tr><td>Full Body Massage</td><td><span class="gender-badge both">Both</span></td><td>₹799</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="pricing-note reveal">* Prices may vary based on hair length, product used, and complexity. Walk-in welcome — or book in advance for assured slots.</p>
-</section>
-
-<!-- ===== GALLERY ===== -->
-<section id="gallery">
-  <div class="section-header reveal">
-    <span class="section-tag">Our Work</span>
-    <h2 class="section-title" style="color:#fff;">Gallery</h2>
-    <div class="divider"></div>
-    <p class="section-desc">Add your own photos below — replace the placeholders with real images.</p>
-  </div>
-  <div class="gallery-grid reveal">
-    <!-- TO ADD IMAGES: Replace the gallery-item divs with: <img src="your-image.jpg" style="border-radius:12px; width:100%; aspect-ratio:1; object-fit:cover;" /> -->
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 1</div>
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 2</div>
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 3</div>
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 4</div>
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 5</div>
-    <div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Add Photo 6</div>
-  </div>
-  <p class="gallery-upload-note reveal">To add photos, open the HTML file and replace the gallery-item divs with &lt;img&gt; tags pointing to your images.</p>
-</section>
-
-<!-- ===== BOOKING ===== -->
-<section id="booking">
-  <div class="section-header reveal">
-    <span class="section-tag">Appointments</span>
-    <h2 class="section-title">Book Your <em>Visit</em></h2>
-    <div class="divider"></div>
-  </div>
-  <div class="booking-wrapper">
-    <div class="booking-info reveal">
-      <p>Reserve your slot in advance and walk in stress-free. We'll make sure your stylist is ready for you.</p>
-      <div class="booking-feature">
-        <div class="booking-feature-icon">⚡</div>
-        <div class="booking-feature-text"><strong>Quick Confirmation</strong><span>We confirm your booking within 30 minutes via WhatsApp or call.</span></div>
-      </div>
-      <div class="booking-feature">
-        <div class="booking-feature-icon">🎁</div>
-        <div class="booking-feature-text"><strong>First Visit Discount</strong><span>Get 10% off on your first appointment when you book online.</span></div>
-      </div>
-      <div class="booking-feature">
-        <div class="booking-feature-icon">🕐</div>
-        <div class="booking-feature-text"><strong>Walk-ins Welcome</strong><span>Can't book? Just walk in — we'll fit you in as soon as possible.</span></div>
-      </div>
-    </div>
-    <div class="booking-form reveal">
-      <div class="form-group">
-        <label>Your Name</label>
-        <input type="text" placeholder="Enter your full name" />
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" placeholder="+91 00000 00000" />
+    <div class="reveal-right">
+      <div class="about-card">
+        <div class="about-detail">
+          <div class="about-detail-icon">📍</div>
+          <div class="about-detail-text">
+            <strong>Location</strong>
+            <span>Ajani Plaza, Ground Floor, Indore, Madhya Pradesh</span>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Gender</label>
-          <select>
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
+        <div class="about-detail">
+          <div class="about-detail-icon">📞</div>
+          <div class="about-detail-text">
+            <strong>Phone / WhatsApp</strong>
+            <a href="tel:+918458830375">+91 8458830375</a>
+          </div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-icon">🕙</div>
+          <div class="about-detail-text">
+            <strong>Working Hours</strong>
+            <span>Mon – Sat: 9:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-icon">💳</div>
+          <div class="about-detail-text">
+            <strong>Payment</strong>
+            <span>Cash · UPI · Card Accepted</span>
+          </div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-icon">📸</div>
+          <div class="about-detail-text">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/barbersunisexsalon?igsh=c3h3ZjBqdXJ1dHVr" target="_blank">@barbersunisexsalon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>What We Offer</span></div>
+      <h2 class="section-h2">Our <em>Services</em></h2>
+    </div>
+    <div class="services-tabs reveal">
+      <button class="stab active" onclick="switchService('men',this)">Men</button>
+      <button class="stab" onclick="switchService('women',this)">Women</button>
+      <button class="stab" onclick="switchService('both',this)">For Both</button>
+    </div>
+  </div>
+
+  <!-- MEN -->
+  <div class="spanel active" id="sp-men">
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">✂️</span><div class="s-name">Haircut</div><div class="s-desc">Classic & advanced cuts — from fades to scissor cuts, tailored to your style.</div><div class="s-price">₹100 <small>/ Basic &nbsp;·&nbsp; ₹200 Advanced</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">🪒</span><div class="s-name">Beard</div><div class="s-desc">Clean shave, beard set and grooming with hot towel and precision tools.</div><div class="s-price">₹50 <small>/ Clean Shave &nbsp;·&nbsp; ₹70 Beard Set</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">🎨</span><div class="s-name">Hair Colour</div><div class="s-desc">Roots, global natural in multiple lengths, and beard colouring.</div><div class="s-price">₹150 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">💆</span><div class="s-name">Head Spa</div><div class="s-desc">Deep scalp massage with nourishing oils. Loreal & Metrix options available.</div><div class="s-price">₹450 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">💧</span><div class="s-name">Deep Conditioning</div><div class="s-desc">Intensive moisture treatment to restore dry, frizzy and damaged hair.</div><div class="s-price">₹150 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Men's</span><span class="s-icon">🧴</span><div class="s-name">Permanent Treatment</div><div class="s-desc">Keratin, smoothening, straightening, rebonding & kerashine.</div><div class="s-price">₹2000 <small>onwards</small></div></div>
+    </div>
+  </div>
+
+  <!-- WOMEN -->
+  <div class="spanel" id="sp-women">
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">✂️</span><div class="s-name">Haircut</div><div class="s-desc">Kids, trimming, split-ends removal, basic and advanced cuts.</div><div class="s-price">₹99 <small>/ Kids &nbsp;·&nbsp; ₹350 Advanced</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">🎨</span><div class="s-name">Hair Colour</div><div class="s-desc">Roots, global natural, thermo fashion, highlights & lowlights.</div><div class="s-price">₹500 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">💅</span><div class="s-name">Thermal Styling</div><div class="s-desc">Blow-dry, crimping, curls, straightening and waves.</div><div class="s-price">₹450 <small>/ style</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">🌿</span><div class="s-name">Hair Spa</div><div class="s-desc">Relaxing spa treatment — basic, Loreal and Metrix options.</div><div class="s-price">₹850 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">💄</span><div class="s-name">Make-up</div><div class="s-desc">Neutral, party, party HD, bridesmaid and cocktail make-up.</div><div class="s-price">₹999 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Women's</span><span class="s-icon">👰</span><div class="s-name">Bridal Make-up</div><div class="s-desc">Haldi, mehndi, sangeet, engagement, wedding & reception packages.</div><div class="s-price">₹2499 <small>onwards</small></div></div>
+    </div>
+  </div>
+
+  <!-- BOTH -->
+  <div class="spanel" id="sp-both">
+    <div class="services-grid">
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">✨</span><div class="s-name">Facial</div><div class="s-desc">Skin harmonising, hydrating, purifying, organic, acne, O3+, de-tan, metallic & polishing.</div><div class="s-price">₹350 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">🧖</span><div class="s-name">Clean-Up</div><div class="s-desc">10+ variants — skin harmonising, hydrating, purifying, fruit, tea tree & more.</div><div class="s-price">₹350 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">🌸</span><div class="s-name">De-Tan</div><div class="s-desc">Face, foot, hands and full body de-tan treatment.</div><div class="s-price">₹250 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">💆</span><div class="s-name">Massage</div><div class="s-desc">Back & shoulder, head, foot and full body massage.</div><div class="s-price">₹100 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">💅</span><div class="s-name">Manicure & Pedicure</div><div class="s-desc">Complete hand and foot care with nails, filing and polishing.</div><div class="s-price">₹750 <small>onwards</small></div></div>
+      <div class="service-card reveal"><span class="s-tag">Both</span><span class="s-icon">🧴</span><div class="s-name">Waxing</div><div class="s-desc">Sugar waxing, cream waxing, oil waxing & Brazilian waxing.</div><div class="s-price">₹50 <small>onwards</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Transparent Pricing</span></div>
+    <h2 class="section-h2">Complete <em>Price List</em></h2>
+  </div>
+  <div class="pricing-cats reveal">
+    <button class="pcat active" onclick="switchPrice('hair',this)">Hair</button>
+    <button class="pcat" onclick="switchPrice('skin',this)">Skin & Facial</button>
+    <button class="pcat" onclick="switchPrice('body',this)">Body Care</button>
+    <button class="pcat" onclick="switchPrice('makeup',this)">Make-up</button>
+    <button class="pcat" onclick="switchPrice('wax',this)">Waxing</button>
+  </div>
+
+  <!-- HAIR -->
+  <div class="ppanel active" id="pp-hair">
+    <div class="ptable-wrap"><table class="ptable">
+      <thead><tr><th>Service</th><th>Variant</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Haircut (Men)</td><td>Basic</td><td>₹100</td></tr>
+        <tr><td>Haircut (Men)</td><td>Advanced</td><td>₹200</td></tr>
+        <tr><td>Haircut (Women)</td><td>Kids</td><td>₹99</td></tr>
+        <tr><td>Haircut (Women)</td><td>Trimming / Split-Ends / Basic</td><td>₹250</td></tr>
+        <tr><td>Haircut (Women)</td><td>Advanced</td><td>₹350</td></tr>
+        <tr><td>Beard</td><td>Clean Shave / Beard Set</td><td>₹50</td></tr>
+        <tr><td>Beard</td><td>Beard Set (Premium)</td><td>₹70</td></tr>
+        <tr><td>Hair Colour (Men)</td><td>Roots</td><td>₹200</td></tr>
+        <tr><td>Hair Colour (Men)</td><td>Global Natural (L)</td><td>₹400</td></tr>
+        <tr><td>Hair Colour (Men)</td><td>Global Natural (M)</td><td>₹350</td></tr>
+        <tr><td>Hair Colour (Men)</td><td>Global Natural (S)</td><td>₹300</td></tr>
+        <tr><td>Hair Colour (Men)</td><td>Beard</td><td>₹150</td></tr>
+        <tr><td>Hair Colour (Women)</td><td>Roots</td><td>₹600</td></tr>
+        <tr><td>Hair Colour (Women)</td><td>Global Natural</td><td>₹2000<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Colour (Women)</td><td>Thermo Fashion</td><td>₹3000<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Colour (Women)</td><td>Highlights</td><td>₹2000<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Colour (Women)</td><td>Lowlights</td><td>₹500<span class="star-note">*</span></td></tr>
+        <tr><td>Thermal Styling</td><td>Blow-dry / Crimping / Curls / Straight / Waves</td><td>₹450 each</td></tr>
+        <tr><td>Permanent Treatment (Men)</td><td>Keratin</td><td>₹2000<span class="star-note">*</span></td></tr>
+        <tr><td>Permanent Treatment</td><td>Smoothening / Straightening / Rebonding / Kerashine</td><td>₹3000<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Treatment (Men)</td><td>Dandruff</td><td>₹1000</td></tr>
+        <tr><td>Hair Treatment (Men)</td><td>Hair-fall</td><td>₹1200</td></tr>
+        <tr><td>Hair Treatment (Men)</td><td>Hair-growth</td><td>₹1500</td></tr>
+        <tr><td>Hair Treatment (Women)</td><td>Dandruff / Hair-fall / Hair-growth</td><td>₹1200 each</td></tr>
+        <tr><td>Hair Care (Men)</td><td>Wash</td><td>₹100</td></tr>
+        <tr><td>Hair Care (Men)</td><td>Deep Conditioning</td><td>₹150<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Care (Men)</td><td>Hair Spa</td><td>₹450</td></tr>
+        <tr><td>Hair Care (Men)</td><td>Loreal Hair Spa</td><td>₹600<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Care (Men)</td><td>Metrix Hair Spa</td><td>₹550</td></tr>
+        <tr><td>Hair Care (Women)</td><td>Wash</td><td>₹200</td></tr>
+        <tr><td>Hair Care (Women)</td><td>Deep Conditioning</td><td>₹700<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Care (Women)</td><td>Spa</td><td>₹850<span class="star-note">*</span></td></tr>
+        <tr><td>Hair Care (Women)</td><td>Oil Therapy</td><td>₹450</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- SKIN -->
+  <div class="ppanel" id="pp-skin">
+    <div class="ptable-wrap"><table class="ptable">
+      <thead><tr><th>Service</th><th>Variant</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Clean-Up</td><td>Skin Harmonising</td><td>₹350</td></tr>
+        <tr><td>Clean-Up</td><td>Hydrating / Purifying / Fruit / Tea Tree</td><td>₹500</td></tr>
+        <tr><td>Clean-Up</td><td>Organic / Acne / Fresh Fruit</td><td>₹600</td></tr>
+        <tr><td>Clean-Up</td><td>O3+</td><td>₹650</td></tr>
+        <tr><td>Clean-Up</td><td>De-Tan</td><td>₹500</td></tr>
+        <tr><td>Clean-Up</td><td>Polishing</td><td>₹700</td></tr>
+        <tr><td>Facial</td><td>Skin Harmonising</td><td>₹550</td></tr>
+        <tr><td>Facial</td><td>Hydrating / Purifying</td><td>₹1000</td></tr>
+        <tr><td>Facial</td><td>Organic / Acne</td><td>₹1200</td></tr>
+        <tr><td>Facial</td><td>Tea Tree</td><td>₹800</td></tr>
+        <tr><td>Facial</td><td>Fruit</td><td>₹700</td></tr>
+        <tr><td>Facial</td><td>Fresh Fruit</td><td>₹800</td></tr>
+        <tr><td>Facial</td><td>O3+</td><td>₹1500</td></tr>
+        <tr><td>Facial</td><td>De-Tan</td><td>₹800</td></tr>
+        <tr><td>Facial</td><td>Metallic</td><td>₹1500</td></tr>
+        <tr><td>Facial</td><td>Polishing</td><td>₹2000</td></tr>
+        <tr><td>Facial Treatment</td><td>Acne / Derma Rolling / Dermabrasion / Pigmentation / Skin Lightening</td><td>₹1500 each</td></tr>
+        <tr><td>Packs & Masks</td><td>Charcoal</td><td>₹250</td></tr>
+        <tr><td>Packs & Masks</td><td>Marrow / Thermo herb / Rubber</td><td>₹350 each</td></tr>
+        <tr><td>Packs & Masks</td><td>Power</td><td>₹500</td></tr>
+        <tr><td>De-Tan</td><td>Face</td><td>₹350</td></tr>
+        <tr><td>De-Tan</td><td>Foot</td><td>₹250</td></tr>
+        <tr><td>De-Tan</td><td>Hands</td><td>₹500</td></tr>
+        <tr><td>De-Tan</td><td>Full Body</td><td>₹1500</td></tr>
+        <tr><td>Threading</td><td>Eyebrows</td><td>₹30</td></tr>
+        <tr><td>Threading</td><td>Forehead / Upperlips / Chin / Side locks</td><td>₹10 each</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- BODY -->
+  <div class="ppanel" id="pp-body">
+    <div class="ptable-wrap"><table class="ptable">
+      <thead><tr><th>Service</th><th>Variant</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Massage (Men)</td><td>Back & Shoulder / Head & Steam</td><td>₹150 each</td></tr>
+        <tr><td>Massage (Men)</td><td>Head</td><td>₹100</td></tr>
+        <tr><td>Massage (Women)</td><td>Back & Shoulder / Hand</td><td>₹500 each</td></tr>
+        <tr><td>Massage (Women)</td><td>Foot</td><td>₹350</td></tr>
+        <tr><td>Massage (Women)</td><td>Head</td><td>₹400</td></tr>
+        <tr><td>Massage (Women)</td><td>Full Body</td><td>₹1200</td></tr>
+        <tr><td>Manicure</td><td></td><td>₹750</td></tr>
+        <tr><td>Pedicure</td><td></td><td>₹850</td></tr>
+        <tr><td>Polishing</td><td></td><td>₹3000</td></tr>
+        <tr><td>Bleach</td><td>Face</td><td>₹350</td></tr>
+        <tr><td>Bleach</td><td>Foot</td><td>₹250</td></tr>
+        <tr><td>Bleach</td><td>Hands</td><td>₹500</td></tr>
+        <tr><td>Bleach</td><td>Neck</td><td>₹300</td></tr>
+        <tr><td>Bleach</td><td>Full Body</td><td>₹1500</td></tr>
+        <tr><td>Nails (Women)</td><td>Filing</td><td>₹100</td></tr>
+        <tr><td>Nails (Women)</td><td>Paint</td><td>₹500</td></tr>
+        <tr><td>Nails (Women)</td><td>Art</td><td>₹1000</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- MAKEUP -->
+  <div class="ppanel" id="pp-makeup">
+    <div class="ptable-wrap"><table class="ptable">
+      <thead><tr><th>Service</th><th>Variant</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Make-up</td><td>Neutral</td><td>₹999</td></tr>
+        <tr><td>Make-up</td><td>Party</td><td>₹1499</td></tr>
+        <tr><td>Make-up</td><td>Party HD</td><td>₹2499</td></tr>
+        <tr><td>Make-up</td><td>Bridesmaid</td><td>₹1999</td></tr>
+        <tr><td>Make-up</td><td>Cocktail</td><td>₹2499</td></tr>
+        <tr><td>Bridal Make-up</td><td>Haldi</td><td>₹2499</td></tr>
+        <tr><td>Bridal Make-up</td><td>Mehndi</td><td>₹2499</td></tr>
+        <tr><td>Bridal Make-up</td><td>Sangeet</td><td>₹2999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Engagement</td><td>₹4999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Wedding</td><td>₹6999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Reception Neutral</td><td>₹6999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Reception HD</td><td>₹11999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Reception 3D+HD</td><td>₹14999</td></tr>
+        <tr><td>Bridal Make-up</td><td>Reception Airbrush</td><td>₹19999</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- WAXING -->
+  <div class="ppanel" id="pp-wax">
+    <div class="ptable-wrap"><table class="ptable">
+      <thead><tr><th>Service</th><th>Variant</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Sugar Waxing</td><td>Hands</td><td>₹150</td></tr>
+        <tr><td>Sugar Waxing</td><td>Underarms</td><td>₹50</td></tr>
+        <tr><td>Sugar Waxing</td><td>Half Legs / Stomach / Back</td><td>₹150 each</td></tr>
+        <tr><td>Sugar Waxing</td><td>Full Legs</td><td>₹250</td></tr>
+        <tr><td>Sugar Waxing</td><td>Full Body</td><td>₹1200</td></tr>
+        <tr><td>Cream Waxing</td><td>Hands / Half Legs / Stomach / Back</td><td>₹200 each</td></tr>
+        <tr><td>Cream Waxing</td><td>Underarms</td><td>₹60</td></tr>
+        <tr><td>Cream Waxing</td><td>Full Legs</td><td>₹400</td></tr>
+        <tr><td>Cream Waxing</td><td>Full Body</td><td>₹1500</td></tr>
+        <tr><td>Oil Waxing</td><td>Hands / Half Legs</td><td>₹400 each</td></tr>
+        <tr><td>Oil Waxing</td><td>Underarms</td><td>₹80</td></tr>
+        <tr><td>Oil Waxing</td><td>Full Legs</td><td>₹700</td></tr>
+        <tr><td>Oil Waxing</td><td>Stomach / Back</td><td>₹300 each</td></tr>
+        <tr><td>Oil Waxing</td><td>Full Body</td><td>₹2000</td></tr>
+        <tr><td>Brazilian Waxing (Men)</td><td>Full Face / Forehead</td><td>₹150 / ₹75</td></tr>
+        <tr><td>Brazilian Waxing (Women)</td><td>Upper Lips / Chin / Forehead</td><td>₹75 each</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <p class="pricing-note reveal"><span class="star-note">*</span> Prices may vary based on hair length and product used. All prices inclusive of service charges.</p>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-grid">
+    <div class="reveal-left">
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Appointments</span></div>
+      <h2 class="section-h2">Book Your<br><em>Visit</em></h2>
+      <p class="section-p">Reserve your slot and walk in stress-free. Fill out the form and we'll confirm via WhatsApp within 30 minutes.</p>
+      <div class="booking-features">
+        <div class="bfeature"><div class="bfeature-num">01</div><div class="bfeature-text"><strong>Instant WhatsApp Confirmation</strong><span>We'll confirm your booking on WhatsApp within 30 minutes.</span></div></div>
+        <div class="bfeature"><div class="bfeature-num">02</div><div class="bfeature-text"><strong>First Visit Offer</strong><span>Get 10% off on your first appointment when you book online.</span></div></div>
+        <div class="bfeature"><div class="bfeature-num">03</div><div class="bfeature-text"><strong>Walk-ins Welcome</strong><span>Can't book? Just walk in — we'll accommodate you as soon as possible.</span></div></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="booking-form-wrap">
+        <div class="form-title">Reserve a Slot</div>
+        <div class="fgroup"><label>Full Name</label><input type="text" id="bname" placeholder="Your name" /></div>
+        <div class="frow">
+          <div class="fgroup"><label>Phone Number</label><input type="tel" id="bphone" placeholder="+91 00000 00000" /></div>
+          <div class="fgroup"><label>Gender</label><select id="bgender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="fgroup"><label>Date</label><input type="date" id="bdate" /></div>
+          <div class="fgroup"><label>Time</label><input type="time" id="btime" /></div>
+        </div>
+        <div class="fgroup">
+          <label>Service Required</label>
+          <select id="bservice">
+            <option value="">Select a service</option>
+            <optgroup label="Men's Services">
+              <option>Haircut (Men)</option><option>Beard Styling</option><option>Hair Colour (Men)</option><option>Head Spa (Men)</option><option>Deep Conditioning (Men)</option><option>Permanent Treatment (Men)</option><option>Hair Treatment (Men)</option>
+            </optgroup>
+            <optgroup label="Women's Services">
+              <option>Haircut (Women)</option><option>Hair Colour (Women)</option><option>Thermal Styling</option><option>Hair Spa (Women)</option><option>Permanent Treatment (Women)</option><option>Make-up</option><option>Bridal Make-up</option>
+            </optgroup>
+            <optgroup label="Skin & Face">
+              <option>Clean-Up</option><option>Facial</option><option>Facial Treatment</option><option>De-Tan</option><option>Packs & Masks</option>
+            </optgroup>
+            <optgroup label="Body & Nails">
+              <option>Manicure</option><option>Pedicure</option><option>Massage</option><option>Bleach</option><option>Nail Art / Paint</option>
+            </optgroup>
+            <optgroup label="Waxing & Threading">
+              <option>Threading</option><option>Sugar Waxing</option><option>Cream Waxing</option><option>Oil Waxing</option><option>Brazilian Waxing</option>
+            </optgroup>
           </select>
         </div>
+        <button class="fsubmit" onclick="submitWhatsApp()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book via WhatsApp
+        </button>
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Date</label>
-          <input type="date" />
-        </div>
-        <div class="form-group">
-          <label>Time</label>
-          <input type="time" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Service Required</label>
-        <select>
-          <option value="">Select a service</option>
-          <optgroup label="Men's Services">
-            <option>Haircut (Men)</option>
-            <option>Beard Styling</option>
-            <option>Head Spa (Men)</option>
-            <option>Facial (Men)</option>
-            <option>Hydra Facial (Men)</option>
-            <option>Deep Conditioning (Men)</option>
-          </optgroup>
-          <optgroup label="Women's Services">
-            <option>Haircut (Women)</option>
-            <option>Hair Colour</option>
-            <option>Facial (Women)</option>
-            <option>Hydra Facial (Women)</option>
-            <option>Deep Conditioning (Women)</option>
-            <option>Head Spa (Women)</option>
-          </optgroup>
-          <optgroup label="For Both">
-            <option>Manicure & Pedicure</option>
-            <option>Threading / Waxing</option>
-            <option>D-Tan Treatment</option>
-            <option>Full Body Massage</option>
-          </optgroup>
-        </select>
-      </div>
-      <button class="form-submit" onclick="submitBooking()">Confirm Booking</button>
     </div>
   </div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
+<!-- TESTIMONIALS -->
 <section id="testimonials">
-  <div class="section-header reveal">
-    <span class="section-tag">Customer Love</span>
-    <h2 class="section-title">What Our <em>Clients Say</em></h2>
-    <div class="divider"></div>
+  <div class="reveal" style="margin-bottom:60px;">
+    <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Client Love</span></div>
+    <h2 class="section-h2">What Our <em>Clients Say</em></h2>
   </div>
-  <div class="testimonials-grid">
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">"Best haircut I've ever had in Indore — my stylist really understood what I wanted. The beard trim was on point too. Prices are very reasonable!"</p>
-      <div class="testimonial-author"><div class="testimonial-avatar">R</div><div><div class="testimonial-name">Rahul Sharma</div><div class="testimonial-role">Regular Client</div></div></div>
+  <div class="tgrid">
+    <div class="tcard reveal">
+      <div class="tquote">"</div>
+      <div class="tstars">★★★★★</div>
+      <p class="ttext">Best haircut I've ever had in Indore. My stylist really understood exactly what I wanted. The beard trim was on point too — and the prices are very reasonable!</p>
+      <div class="tauthor"><div class="tavatar">R</div><div><div class="tname">Rahul Sharma</div><div class="trole">Regular Client · Men's Haircut</div></div></div>
     </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">"The Hydra Facial changed my skin! Such a clean and professional setup. The staff is very friendly and the ambience is great. Highly recommended for girls."</p>
-      <div class="testimonial-author"><div class="testimonial-avatar">P</div><div><div class="testimonial-name">Priya Joshi</div><div class="testimonial-role">Skin Care Client</div></div></div>
+    <div class="tcard reveal">
+      <div class="tquote">"</div>
+      <div class="tstars">★★★★★</div>
+      <p class="ttext">The facial here is absolutely amazing! Such a clean and professional setup. The staff is very friendly and the ambience is great. Highly recommended for girls.</p>
+      <div class="tauthor"><div class="tavatar">P</div><div><div class="tname">Priya Joshi</div><div class="trole">Regular Client · Facial</div></div></div>
     </div>
-    <div class="testimonial-card reveal">
-      <div class="testimonial-stars">★★★★★</div>
-      <p class="testimonial-text">"My wife and I both come here together — they serve both men and women so well. Deep conditioning made my hair so soft. Will keep coming back!"</p>
-      <div class="testimonial-author"><div class="testimonial-avatar">A</div><div><div class="testimonial-name">Ankit & Neha Patel</div><div class="testimonial-role">Couple Clients</div></div></div>
+    <div class="tcard reveal">
+      <div class="tquote">"</div>
+      <div class="tstars">★★★★★</div>
+      <p class="ttext">My wife and I both come here together — they serve both men and women beautifully. Deep conditioning made my hair so soft. Rohit bhai and his team are the best!</p>
+      <div class="tauthor"><div class="tavatar">A</div><div><div class="tname">Ankit & Neha Patel</div><div class="trole">Couple Clients · Indore</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
+<!-- CONTACT -->
 <section id="contact">
-  <div class="contact-inner">
-    <div class="contact-left reveal">
-      <span class="section-tag">Find Us</span>
-      <h2 class="section-title">Visit <em>Barbar's</em></h2>
-      <div class="divider"></div>
-      <p class="section-desc" style="color:rgba(255,255,255,0.55)">We'd love to see you. Walk in anytime or book your slot for a hassle-free experience.</p>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">📍</div>
-        <div><strong>Address</strong><span>Ajani Plaza, Ground Floor, Indore, Madhya Pradesh</span></div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">📞</div>
-        <div><strong>Phone / WhatsApp</strong><span><a href="tel:+917000000000" style="color:rgba(255,255,255,0.65)">+91 70000 00000</a></span></div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">🕙</div>
-        <div><strong>Working Hours</strong><span>Mon–Sat: 9AM–9PM &nbsp;|&nbsp; Sun: 10AM–7PM</span></div>
-      </div>
-      <div class="contact-detail">
-        <div class="contact-detail-icon">📸</div>
-        <div><strong>Instagram</strong><span><a href="#" style="color:var(--brand-gold)">@barbars.indore</a></span></div>
+  <div class="contact-grid">
+    <div class="reveal-left">
+      <div class="section-eyebrow"><div class="section-eyebrow-line"></div><span>Find Us</span></div>
+      <h2 class="section-h2">Visit <em>Barber's</em><br>Unisex Salon</h2>
+      <div class="contact-details">
+        <div class="cdetail"><div class="cdetail-icon">📍</div><div><strong>Address</strong><span>Ajani Plaza, Ground Floor, Indore, Madhya Pradesh</span></div></div>
+        <div class="cdetail"><div class="cdetail-icon">📞</div><div><strong>Phone / WhatsApp</strong><a href="tel:+918458830375">+91 8458830375</a></div></div>
+        <div class="cdetail"><div class="cdetail-icon">🕙</div><div><strong>Hours</strong><span>Mon–Sat: 9:00 AM – 9:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 7:00 PM</span></div></div>
+        <div class="cdetail"><div class="cdetail-icon">📸</div><div><strong>Instagram</strong><a href="https://www.instagram.com/barbersunisexsalon?igsh=c3h3ZjBqdXJ1dHVr" target="_blank">@barbersunisexsalon</a></div></div>
+        <div class="cdetail"><div class="cdetail-icon">✂️</div><div><strong>Owner</strong><span>Rohit Sen</span></div></div>
       </div>
     </div>
-    <div class="contact-right reveal">
-      <div class="map-placeholder">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        <span>Ajani Plaza, Indore</span>
-        <a href="https://www.google.com/maps/search/Ajani+Plaza+Indore" target="_blank">Open in Google Maps →</a>
+    <div class="reveal-right">
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9!2d75.8577!3d22.7196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zQWphbmkgUGxhemEgSW5kb3Jl!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div style="margin-top:16px;">
+        <a href="https://www.google.com/maps/search/Ajani+Plaza+Indore" target="_blank" class="btn-ghost" style="font-size:0.75rem; padding:12px 24px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
+          Open in Google Maps
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
       </div>
     </div>
   </div>
   <footer>
-    <div class="footer-logo">Barbar's Unisex Saloon</div>
-    <p>© 2025 Barbar's Unisex Saloon, Indore. All rights reserved.</p>
-    <p>Made with ❤️ in Indore</p>
+    <div class="footer-logo">Barber's Unisex Salon</div>
+    <p>© 2025 Barber's Unisex Salon, Ajani Plaza, Indore. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#booking">Book</a>
+      <a href="https://www.instagram.com/barbersunisexsalon?igsh=c3h3ZjBqdXJ1dHVr" target="_blank">Instagram</a>
+    </div>
   </footer>
 </section>
 
 <script>
-  // Hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if (cursor && ring) {
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
   });
-  navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '50px'; ring.style.height = '50px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '32px'; ring.style.height = '32px'; });
   });
+}
 
-  // Tab switcher
-  function switchTab(id, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + id).classList.add('active');
-    btn.classList.add('active');
-  }
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
 
-  // Booking submit
-  function submitBooking() {
-    alert('Thank you for booking! We will confirm your appointment shortly via WhatsApp or call. 🎉');
-  }
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
+// Service tabs
+function switchService(id, btn) {
+  document.querySelectorAll('.spanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.stab').forEach(b => b.classList.remove('active'));
+  document.getElementById('sp-' + id).classList.add('active');
+  btn.classList.add('active');
+  observeReveal();
+}
+
+// Pricing tabs
+function switchPrice(id, btn) {
+  document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pcat').forEach(b => b.classList.remove('active'));
+  document.getElementById('pp-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// WhatsApp booking
+function submitWhatsApp() {
+  const name = document.getElementById('bname').value.trim();
+  const phone = document.getElementById('bphone').value.trim();
+  const gender = document.getElementById('bgender').value;
+  const date = document.getElementById('bdate').value;
+  const time = document.getElementById('btime').value;
+  const service = document.getElementById('bservice').value;
+  if (!name || !phone || !service) { alert('Please fill in your name, phone number, and service.'); return; }
+  const msg = `Hello Barber's Unisex Salon! 🌟\n\nI'd like to book an appointment:\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n⚧ Gender: ${gender || 'Not specified'}\n📅 Date: ${date || 'Flexible'}\n🕐 Time: ${time || 'Flexible'}\n✂️ Service: ${service}\n\nPlease confirm my slot. Thank you!`;
+  window.open('https://wa.me/918458830375?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// Counter animation
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-count'));
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target.toLocaleString() + '+'; clearInterval(timer); }
+      else el.textContent = Math.floor(current).toLocaleString() + '+';
+    }, 25);
+  });
+}
+
+// Scroll reveal
+function observeReveal() {
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
     });
-  }, { threshold: 0.12 });
-  reveals.forEach(r => observer.observe(r));
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    if (!el.classList.contains('visible')) observer.observe(el);
+  });
+}
+
+// Counter trigger
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); heroObserver.disconnect(); } });
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) heroObserver.observe(statsEl);
+
+observeReveal();
 </script>
 </body>
 </html>
